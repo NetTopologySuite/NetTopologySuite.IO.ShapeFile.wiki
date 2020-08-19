@@ -65,3 +65,38 @@ Parallel.For(0, geoms.Length, i =>
     }
 });
 ```
+
+# Weird usage samples
+
+## DBF only, no SHP
+I've actually seen this: a data set provides a bunch of full .shp / .shx / .dbf triples, and then a few files that are just .dbf only, to work around the fact that .dbf doesn't support variable-length records.  Think, "ticket prices at movie theater #3201 are $X on weekends and weeknights, $Y on weekdays from 6 AM to 4 PM, $Z on holidays, ...".
+
+The most efficient and appropriate way to encode that info is to put one record per movie theater in the shapefile, with appropriate metadata about the location, and then add a separate independent .dbf file for ticket prices, with a separate row for each distinct ticket price indicating the times at which that price should be used.
+
+So with that long-winded explanation in mind, we should be able to support this use case much more nicely.
+```csharp
+string dataFilePath = @"C:\path\to\file.dbf";
+foreach (var data in Shapefiles.ReadDataOnly(dataFilePath))
+{
+    if (!data.GetFieldValue<bool>("BLOCKED"))
+    {
+        DoStuffWith(data.GetFieldValue<int>("ID"), data.GetFieldValue<string>("NAME"));
+    }
+}
+```
+
+Or, for the performance-conscious:
+```csharp
+string dataFilePath = @"C:\path\to\file.dbf";
+using var openedData = Shapefiles.OpenDataOnly(dataFilePath));
+DataField<bool> blockedField = openedData.GetDataField<bool>("BLOCKED");
+DataField<int> idField = openedData.GetDataField<int>("ID");
+DataField<string> nameField = openedData.GetDataField<string>("NAME");
+foreach (var data in openedData)
+{
+    if (!data.GetFieldValue(blockedField))
+    {
+        DoStuffWith(data.GetFieldValue(idField), data.GetFieldValue(nameField));
+    }
+}
+```
