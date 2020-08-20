@@ -38,7 +38,7 @@ Possible exceptions include, but are not necessarily limited to:
 ## Streamed, fully forward-only, no .dbf file
 
 ```csharp
-using var writer = Shapefiles.CreateForwardOnlyWriter(
+using var writer = Shapefiles.CreateForwardOnly(
     metadata: Shapefiles.CreateMetadataForPoints(geometryCount: 90210, ordinates: Ordinates.XY),
     mainFileStream: OpenSomeForwardOnlyStream(),
     indexFileStream: OpenSomeOtherForwardOnlyStream(),
@@ -55,7 +55,7 @@ Exceptions are mostly the same as the "simple" case, minus one or two, plus some
 ## Streamed, fully forward-only, .dbf file
 
 ```csharp
-using var writer = Shapefiles.CreateForwardOnlyWriter(
+using var writer = Shapefiles.CreateForwardOnly(
     metadata: Shapefiles.CreateMetadataForPoints(geometryCount: 90210, ordinates: Ordinates.XY)
                         .AddStringAttribute(name: "NAME", maxEncodedLength: 12)
                         .AddInt32Attribute(name: "POP", maxValue: 35125)
