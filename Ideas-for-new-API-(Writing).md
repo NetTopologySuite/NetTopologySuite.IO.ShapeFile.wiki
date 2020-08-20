@@ -77,6 +77,8 @@ catch (AttributesRecordTooBigException)
 ## Streamed, fully forward-only, no .dbf file
 Separate methods are primarily in order to make the caller give us enough information to compute the final file length.
 
+Exceptions are mostly the same as the "simple" case, minus one or two, plus some more if the extra metadata we got ahead of time is inconsistent with the actual data.
+
 Points:
 
 ```csharp
