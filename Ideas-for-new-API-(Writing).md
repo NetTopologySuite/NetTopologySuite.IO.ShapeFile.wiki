@@ -39,7 +39,7 @@ Possible exceptions include, but are not necessarily limited to:
 
 ```csharp
 using var writer = Shapefiles.CreateForwardOnlyWriter(
-    metadata: Shapefiles.CreateMetadataForPointsWithoutData(geometryCount: 90210, ordinates: Ordinates.XY),
+    metadata: Shapefiles.CreateMetadataForPoints(geometryCount: 90210, ordinates: Ordinates.XY),
     mainFileStream: OpenSomeForwardOnlyStream(),
     indexFileStream: OpenSomeOtherForwardOnlyStream(),
     leaveStreamsOpen: false);
@@ -56,7 +56,7 @@ Exceptions are mostly the same as the "simple" case, minus one or two, plus some
 
 ```csharp
 using var writer = Shapefiles.CreateForwardOnlyWriter(
-    metadata: Shapefiles.CreateMetadataForPointsWithData(geometryCount: 90210, ordinates: Ordinates.XY)
+    metadata: Shapefiles.CreateMetadataForPoints(geometryCount: 90210, ordinates: Ordinates.XY)
                         .AddStringAttribute(name: "NAME", maxEncodedLength: 12)
                         .AddInt32Attribute(name: "POP", maxValue: 35125)
                         .AddBooleanAttribute(name: "BLOCKED")
