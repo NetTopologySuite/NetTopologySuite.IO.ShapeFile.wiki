@@ -8,9 +8,21 @@ try
 {
     Shapefiles.Write(@"C:\path\to\shapefile.shp", geoms);
 }
+catch (NoRecordsException)
+{
+    // the list is empty
+}
 catch (TooManyPointsException)
 {
-    // geoms holds too much data for a single shapefile
+    // the geometries hold too much data for a single shapefile
+}
+catch (IncompatibleGeometriesException)
+{
+    // the list has geometries of multiple different types
+}
+catch (UnsupportedOrdinatesException)
+{
+    // the list has geometries with spatial dimensions > 3 or measures > 1
 }
 ```
 
@@ -21,9 +33,21 @@ try
 {
     Shapefiles.Write(@"C:\path\to\shapefile.shp", Encoding.UTF8, features);
 }
+catch (NoRecordsException)
+{
+    // the list is empty
+}
 catch (TooManyPointsException)
 {
     // the geometries hold too much data for a single shapefile
+}
+catch (IncompatibleGeometriesException)
+{
+    // the list has geometries of multiple different types
+}
+catch (UnsupportedOrdinatesException)
+{
+    // the list has geometries with spatial dimensions > 3 or measures > 1
 }
 catch (IncompatibleAttributesException)
 {
@@ -46,4 +70,79 @@ catch (AttributesRecordTooBigException)
 {
     // the combination of all attributes among all features take up more space than the largest legal record
 }
+```
+
+# More advanced usage samples
+
+## Streamed, fully forward-only, no .dbf file
+Separate methods are primarily in order to make the caller give us enough information to compute the final file length.
+
+Points:
+
+```csharp
+var geoms = BuildMyGeometryInstances(); // this can be any IEnumerable<Geometry>
+Shapefiles.WritePointsWithoutData(
+    basePath: @"C:\path\to\shapefile.shp",
+    geometryCount: 90210,
+    ordinates: Ordinates.XY,
+    geometries: geoms);
+```
+
+MultiPoints:
+```csharp
+var geoms = BuildMyGeometryInstances(); // this can be any IEnumerable<Geometry>
+Shapefiles.WriteMultiPointsWithoutData(
+    basePath: @"C:\path\to\shapefile.shp",
+    geometryCount: 90210,
+    combinedPointCount: 291725,
+    ordinates: Ordinates.XY,
+    geometries: geoms);
+```
+
+LineStrings:
+```csharp
+var geoms = BuildMyGeometryInstances(); // this can be any IEnumerable<Geometry>
+Shapefiles.WriteLineStringsWithoutData(
+    basePath: @"C:\path\to\shapefile.shp",
+    geometryCount: 90210,
+    combinedPointCount: 291725,
+    ordinates: Ordinates.XY,
+    geometries: geoms);
+```
+
+MultiLineStrings:
+```csharp
+var geoms = BuildMyGeometryInstances(); // this can be any IEnumerable<Geometry>
+Shapefiles.WriteMultiLineStringsWithoutData(
+    basePath: @"C:\path\to\shapefile.shp",
+    geometryCount: 90210,
+    combinedLineStringCount: 291725,
+    combinedPointCount: 981781,
+    ordinates: Ordinates.XY,
+    geometries: geoms);
+```
+
+Polygons:
+```csharp
+var geoms = BuildMyGeometryInstances(); // this can be any IEnumerable<Geometry>
+Shapefiles.WritePolygonsWithoutData(
+    basePath: @"C:\path\to\shapefile.shp",
+    geometryCount: 90210,
+    combinedRingCount: 291725,
+    combinedPointCount: 981781,
+    ordinates: Ordinates.XY,
+    geometries: geoms);
+```
+
+MultiPolygons:
+```csharp
+var geoms = BuildMyGeometryInstances(); // this can be any IEnumerable<Geometry>
+Shapefiles.WriteMultiPolygonsWithoutData(
+    basePath: @"C:\path\to\shapefile.shp",
+    geometryCount: 90210,
+    combinedPolygonCount: 291725,
+    combinedRingCount: 981781,
+    combinedPointCount: 3712653,
+    ordinates: Ordinates.XY,
+    geometries: geoms);
 ```
