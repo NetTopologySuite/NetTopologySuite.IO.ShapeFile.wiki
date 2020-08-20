@@ -81,8 +81,12 @@ Points:
 
 ```csharp
 var geoms = BuildMyGeometryInstances(); // this can be any IEnumerable<Geometry>
+
+using Stream mainFileStream = OpenSomeStream();
+using Stream indexFileStream = OpenSomeOtherStream();
 Shapefiles.WritePointsWithoutData(
-    basePath: @"C:\path\to\shapefile.shp",
+    mainFileStream: mainFileStream,
+    indexFileStream: indexFileStream,
     geometryCount: 90210,
     ordinates: Ordinates.XY,
     geometries: geoms);
@@ -91,8 +95,12 @@ Shapefiles.WritePointsWithoutData(
 MultiPoints:
 ```csharp
 var geoms = BuildMyGeometryInstances(); // this can be any IEnumerable<Geometry>
+
+using Stream mainFileStream = OpenSomeStream();
+using Stream indexFileStream = OpenSomeOtherStream();
 Shapefiles.WriteMultiPointsWithoutData(
-    basePath: @"C:\path\to\shapefile.shp",
+    mainFileStream: mainFileStream,
+    indexFileStream: indexFileStream,
     geometryCount: 90210,
     combinedPointCount: 291725,
     ordinates: Ordinates.XY,
@@ -102,8 +110,12 @@ Shapefiles.WriteMultiPointsWithoutData(
 LineStrings:
 ```csharp
 var geoms = BuildMyGeometryInstances(); // this can be any IEnumerable<Geometry>
+
+using Stream mainFileStream = OpenSomeStream();
+using Stream indexFileStream = OpenSomeOtherStream();
 Shapefiles.WriteLineStringsWithoutData(
-    basePath: @"C:\path\to\shapefile.shp",
+    mainFileStream: mainFileStream,
+    indexFileStream: indexFileStream,
     geometryCount: 90210,
     combinedPointCount: 291725,
     ordinates: Ordinates.XY,
@@ -113,8 +125,12 @@ Shapefiles.WriteLineStringsWithoutData(
 MultiLineStrings:
 ```csharp
 var geoms = BuildMyGeometryInstances(); // this can be any IEnumerable<Geometry>
+
+using Stream mainFileStream = OpenSomeStream();
+using Stream indexFileStream = OpenSomeOtherStream();
 Shapefiles.WriteMultiLineStringsWithoutData(
-    basePath: @"C:\path\to\shapefile.shp",
+    mainFileStream: mainFileStream,
+    indexFileStream: indexFileStream,
     geometryCount: 90210,
     combinedLineStringCount: 291725,
     combinedPointCount: 981781,
@@ -125,8 +141,12 @@ Shapefiles.WriteMultiLineStringsWithoutData(
 Polygons:
 ```csharp
 var geoms = BuildMyGeometryInstances(); // this can be any IEnumerable<Geometry>
+
+using Stream mainFileStream = OpenSomeStream();
+using Stream indexFileStream = OpenSomeOtherStream();
 Shapefiles.WritePolygonsWithoutData(
-    basePath: @"C:\path\to\shapefile.shp",
+    mainFileStream: mainFileStream,
+    indexFileStream: indexFileStream,
     geometryCount: 90210,
     combinedRingCount: 291725,
     combinedPointCount: 981781,
@@ -137,8 +157,12 @@ Shapefiles.WritePolygonsWithoutData(
 MultiPolygons:
 ```csharp
 var geoms = BuildMyGeometryInstances(); // this can be any IEnumerable<Geometry>
+
+using Stream mainFileStream = OpenSomeStream();
+using Stream indexFileStream = OpenSomeOtherStream();
 Shapefiles.WriteMultiPolygonsWithoutData(
-    basePath: @"C:\path\to\shapefile.shp",
+    mainFileStream: mainFileStream,
+    indexFileStream: indexFileStream,
     geometryCount: 90210,
     combinedPolygonCount: 291725,
     combinedRingCount: 981781,
