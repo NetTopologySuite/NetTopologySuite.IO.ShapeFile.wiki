@@ -72,3 +72,19 @@ foreach (var feature in features)
     writer.Write(feature);
 }
 ```
+
+# Miscellaneous other files
+
+## .cpg
+```csharp
+Shapefiles.EnsureCodepageFile(@"C:\path\to\shapefile.shp", Encoding.UTF8);
+```
+
+Throws if there's already a codepage file that says something different than UTF-8.
+
+## .prj
+```csharp
+Shapefiles.EnsureProjectionFile(@"C:\path\to\shapefile.shp", someProjectionWkt);
+```
+
+Throws if there's already a projection file with something other than the given WKT (probably just exact equality, since I don't want a ProjNet dependency right now).
