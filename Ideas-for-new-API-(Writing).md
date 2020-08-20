@@ -77,10 +77,10 @@ foreach (var feature in features)
 
 ## .cpg
 ```csharp
-Shapefiles.EnsureCodepageFile(@"C:\path\to\shapefile.shp", Encoding.UTF8);
+Shapefiles.EnsureCodepageFile(@"C:\path\to\shapefile.shp", codepageNumber);
 ```
 
-Throws if there's already a codepage file that says something different than UTF-8.
+Throws if there's already a codepage file that says something different.
 
 ## .prj
 ```csharp
